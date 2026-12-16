@@ -22,7 +22,7 @@ brew install --cask perpetualbeta/jorvik/windowpin
 After installation:
 
 1. Launch WindowPin — a pin icon appears in your menu bar
-2. Grant the permissions when prompted (see [Permissions](#permissions) below)
+2. Grant the permissions. Below macOS 27.3 the system prompts appear; on macOS 27.3 and later macOS shows no prompt for Accessibility, so follow the explainer behind **Grant Access** in Settings (see [Permissions](#permissions) below)
 
 ## How It Works
 
@@ -181,8 +181,9 @@ WindowPin requires two macOS permissions:
 
 Needed for the global keyboard shortcut, for scrolling pinned windows, and for bringing windows to the front.
 
-- Prompted automatically on first launch
-- Grant in: **System Settings → Privacy & Security → Accessibility**
+- Below macOS 27.3 the system prompt appears on first launch
+- On macOS 27.3 and later there is no system prompt. **Grant Access** in Settings explains the flow: add WindowPin under **+ → Recently Requested** and choose **Override System Protections**. A grant of **Choose Apps** does not work and shows as **Limited**
+- Grant in: **System Settings → Privacy & Security → Accessibility** (macOS 26 and earlier) or **System Settings → Privacy & Security → System & App Protection Override** (macOS 27.3 and later)
 - Without this, the keyboard shortcut will not work
 
 ### Screen Recording (required)
