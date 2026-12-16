@@ -91,8 +91,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         NSApp.setActivationPolicy(.accessory)
 
-        let options = [kAXTrustedCheckOptionPrompt.takeRetainedValue(): true] as CFDictionary
-        let trusted = AXIsProcessTrustedWithOptions(options)
+        // Version-gated: system prompt below macOS 27.3, silent registration
+        // (Recently Requested) on it.
+        let trusted = JorvikPermissionWatcher.promptForAccessibility()
         wplog("Accessibility trusted: \(trusted)")
         // Accessibility is NOT the permission that lets an app post synthetic
         // events. Apple keeps three independent TCC buckets — Accessibility,

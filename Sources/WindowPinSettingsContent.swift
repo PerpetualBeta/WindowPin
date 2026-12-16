@@ -15,7 +15,6 @@ struct WindowPinSettingsContent: View {
     /// Both kept current by JorvikKit — see `JorvikPermissionWatcher`. These two rows used
     /// to be read inline in `body`, so nothing ever caused them to re-render and granting
     /// either permission left the row still asking for it.
-    @StateObject private var accessibility = JorvikPermissionWatcher.accessibility()
     @StateObject private var screenRecording = JorvikPermissionWatcher.screenRecording()
 
     var body: some View {
@@ -77,29 +76,13 @@ struct WindowPinSettingsContent: View {
             )
         }
 
-        Section("Permissions") {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text("Accessibility")
-                    Spacer()
-                    if accessibility.isGranted {
-                        Label("Granted", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                            .font(.caption)
-                    } else {
-                        Button("Grant Access") {
-                            JorvikPermissionWatcher.promptForAccessibility()
-                        }
-                        .font(.caption)
-                    }
-                }
-                // Wording taken from the README, so the claim matches what the
-                // app actually needs rather than being invented here.
-                Text("Required. Needed for the global keyboard shortcut, for forwarding clicks and scrolls to pinned windows, and for bringing windows to the front.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        AccessibilityPermissionSettings(
+            appName: "WindowPin",
+            purpose: "handles the global shortcut, forwards clicks and scrolls to pinned windows, and brings windows to the front, so it needs the full grant.",
+            caption: "Required. Needed for the global keyboard shortcut, for forwarding clicks and scrolls to pinned windows, and for bringing windows to the front."
+        )
 
+        Section("Screen Recording") {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text("Screen Recording")
